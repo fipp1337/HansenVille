@@ -38,7 +38,7 @@ public class ActivityController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-//    @PreAuthorize("hasAnyRole('SUPER_ADMIN','ACTIVITY')")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN','ACTIVITY')")
     public ActivityResponse createActivity(@RequestBody @Valid ActivityRequest request) {
         return activityService.createActivity(request);
     }

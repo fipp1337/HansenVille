@@ -15,6 +15,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.MediaTypeFactory;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -32,7 +33,7 @@ public class CinemaSessionController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-//    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'CINEMA_MANAGER')")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'CINEMA_MANAGER')")
     public List<CinemaSessionResponse> create(@Valid @RequestBody CinemaPublishWeekScheduleRequest request) {
         return cinemaSessionMapper.toResponseList(cinemaSessionService.create(request));
     }
@@ -49,27 +50,27 @@ public class CinemaSessionController {
     }
 
     @PutMapping("/{id}")
-//    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'CINEMA_MANAGER')")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'CINEMA_MANAGER')")
     public CinemaSessionResponse update(@PathVariable UUID id, @Valid @RequestBody CinemaSessionRequest request) {
         return cinemaSessionMapper.toResponse(cinemaSessionService.update(id, request));
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    //    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'CINEMA_MANAGER')")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'CINEMA_MANAGER')")
     public void delete(@PathVariable UUID id) {
         cinemaSessionService.delete(id);
     }
 
     @PostMapping("/{id}/cancel")
-    //    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'CINEMA_MANAGER')")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'CINEMA_MANAGER')")
     public MessageResponse cancelSession(@PathVariable UUID id) {
         cinemaSessionService.cancelSession(id);
         return new MessageResponse("Cinema session cancelled successfully");
     }
 
     @PostMapping("/{id}/uncancel")
-    //    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'CINEMA_MANAGER')")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'CINEMA_MANAGER')")
     public MessageResponse uncancelSession(@PathVariable UUID id) {
         cinemaSessionService.uncancelSession(id);
         return new MessageResponse("Cinema session restored successfully");
@@ -77,7 +78,7 @@ public class CinemaSessionController {
 
     @PostMapping(value = "/{id}/poster", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    //    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'CINEMA_MANAGER')")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'CINEMA_MANAGER')")
     public void uploadPoster(@PathVariable UUID id, @RequestParam MultipartFile file) {
         cinemaSessionService.uploadPoster(id, file);
     }
@@ -95,14 +96,14 @@ public class CinemaSessionController {
 
     @PutMapping(value = "/{id}/poster", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    //    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'CINEMA_MANAGER')")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'CINEMA_MANAGER')")
     public void updatePoster(@PathVariable UUID id, @RequestParam MultipartFile file) {
         cinemaSessionService.updatePoster(id, file);
     }
 
     @DeleteMapping("/{id}/poster")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    //    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'CINEMA_MANAGER')")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'CINEMA_MANAGER')")
     public void deletePoster(@PathVariable UUID id) {
         cinemaSessionService.deletePoster(id);
     }

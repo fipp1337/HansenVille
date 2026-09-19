@@ -101,13 +101,13 @@ public class FamilyController {
     }
 
     @GetMapping("/{id}")
-//    @PreAuthorize("hasAnyRole('SUPER_ADMIN')")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN')")
     public FamilyInfoResponse getFamilyInfo(@PathVariable UUID id) {
         return familyService.getFamilyInfoById(id);
     }
 
     @PutMapping("/{id}")
-//    @PreAuthorize("hasAnyRole('SUPER_ADMIN')")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN')")
     public FamilyUpdateResponse familyUpdate(
             @PathVariable UUID id,
             @Valid @RequestBody FamilyUpdateRequest request) {
@@ -118,7 +118,7 @@ public class FamilyController {
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-//    @PreAuthorize("hasAnyRole('SUPER_ADMIN')")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN')")
     public void deleteFamily(@PathVariable UUID id) {
         familyService.deleteFamily(id);
     }

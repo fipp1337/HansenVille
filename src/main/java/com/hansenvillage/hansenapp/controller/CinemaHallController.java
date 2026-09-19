@@ -7,6 +7,7 @@ import com.hansenvillage.hansenapp.service.CinemaHallService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
@@ -14,7 +15,7 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/cinema/halls")
 @RequiredArgsConstructor
-//    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'CINEMA_MANAGER')")
+@PreAuthorize("hasAnyRole('SUPER_ADMIN', 'CINEMA_MANAGER')")
 public class CinemaHallController {
 
     private final CinemaHallService cinemaHallService;

@@ -45,7 +45,7 @@ public class CinemaBookingController {
     }
 
     @GetMapping("/sessions/{sessionId}")
-    //    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'CINEMA_MANAGER')")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'CINEMA_MANAGER')")
     public List<CinemaBookingResponse> getBookingsBySessionId(@PathVariable UUID sessionId) {
         return cinemaBookingMapper.toResponseList(cinemaBookingService.getBookingsBySessionId(sessionId));
     }
