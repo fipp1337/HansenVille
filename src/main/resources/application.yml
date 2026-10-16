@@ -4,13 +4,13 @@ spring:
 
   datasource:
     url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/hansen-village}
-    username: ${SPRING_DATASOURCE_USERNAME:myUser}
-    password: ${SPRING_DATASOURCE_PASSWORD:myPass}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
     driver-class-name: org.postgresql.Driver
 
   data:
     redis:
-      host: ${SPRING_DATA_REDIS_HOST:localhost}
+      host: ${SPRING_DATA_REDIS_HOST_LOCAL:localhost}
       port: ${SPRING_DATA_REDIS_PORT:6379}
       timeout: 2000ms
 
@@ -19,8 +19,8 @@ spring:
       client:
         registration:
           google:
-            client-id: ${GOOGLE_CLIENT_ID:300236290901-aolgnu4p100p3g30kmeciak45e81996h.apps.googleusercontent.com}
-            client-secret: ${GOOGLE_CLIENT_SECRET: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}
+            client-id: ${GOOGLE_CLIENT_ID}
+            client-secret: ${GOOGLE_CLIENT_SECRET}
             scope:
               - email
               - profile
@@ -28,8 +28,8 @@ spring:
   mail:
     host: ${MAIL_HOST:smtp.gmail.com}
     port: ${MAIL_PORT:465}
-    username: ${MAIL_USERNAME:looneyhardy@gmail.com}
-    password: ${MAIL_PASSWORD:ijmkjkfkdwgwolqy}
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
     properties:
       mail:
         smtp:
@@ -52,15 +52,14 @@ spring:
 
 store:
   jwt:
-    secret: ${STORE_JWT_SECRET:hansen-village-academy-hebron-jwt-secret-key-min-32-characters-long}
+    secret: ${STORE_JWT_SECRET}
     expiration-ms: ${STORE_JWT_EXPIRATION_MS:86400000}
     refresh-expiration-ms: ${STORE_JWT_REFRESH_EXPIRATION_MS:2592000000}
 
 server:
   port: 8080
 
-# Origins for local React (Vite) calling API on VPS. Comma-separated.
-# Override on server: APP_CORS_ALLOWED_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
+
 app:
   cors:
     allowed-origins: ${APP_CORS_ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
