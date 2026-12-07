@@ -12,7 +12,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.core.io.Resource;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -101,13 +100,13 @@ public class FamilyController {
     }
 
     @GetMapping("/{id}")
-//    @PreAuthorize("hasAnyRole('SUPER_ADMIN')")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN')")
     public FamilyInfoResponse getFamilyInfo(@PathVariable UUID id) {
         return familyService.getFamilyInfoById(id);
     }
 
     @PutMapping("/{id}")
-//    @PreAuthorize("hasAnyRole('SUPER_ADMIN')")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN')")
     public FamilyUpdateResponse familyUpdate(
             @PathVariable UUID id,
             @Valid @RequestBody FamilyUpdateRequest request) {
@@ -118,7 +117,7 @@ public class FamilyController {
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-//    @PreAuthorize("hasAnyRole('SUPER_ADMIN')")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN')")
     public void deleteFamily(@PathVariable UUID id) {
         familyService.deleteFamily(id);
     }
